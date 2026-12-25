@@ -344,7 +344,13 @@ function instanceDialog(c, r) {
     : "<p>未识别到显式端口。将按相同参数启动，请确认程序允许并行运行。</p>";
   show(
     (r ? "修改实例名称" : "新增实例") + " · " + esc(c.name),
-    field + (r ? "" : portField + versionOptions(c)),
+    r
+      ? field
+      : '<div class="instance-fields">' +
+        field +
+        portField +
+        versionOptions(c) +
+        "</div>",
     r ? "保存" : "启动实例",
     async (data, submitter) => {
       const button = form.querySelector(".primary");
